@@ -12,5 +12,17 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  app:
+    build: .
+    container_name: booking-ledger-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_started
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+
 volumes:
   postgres_data:
