@@ -37,13 +37,6 @@ The app service connects to PostgreSQL via the `postgres` service hostname (conf
 
 **No double-booking** — exactly one successful booking per seat even under 10x concurrent contention, enforced by `SELECT ... FOR UPDATE` row locking.
 
-## Resume Bullets
-
-- Built a FastAPI + PostgreSQL seat-booking engine with pessimistic row locking (`SELECT FOR UPDATE`) that eliminated double-booking under concurrent load: 500 requests across 50 seats produced exactly 50 successful bookings and 450 clean 409 conflicts.
-- Implemented idempotency keys and double-entry ledger (balanced debit/credit) with atomic transactions; reconciliation confirmed zero balance drift (debits = credits = 1500.00).
-- Achieved p95 latency of 254 ms and throughput of 261 req/s under concurrent containerized load.
-- Containerized with Docker (Python 3.13-slim, Uvicorn on port 8000) and orchestrated with docker-compose (PostgreSQL + app services).
-
 ## Testing
 
 ```bash
