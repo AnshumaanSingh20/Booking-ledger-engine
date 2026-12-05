@@ -92,3 +92,10 @@ class IdempotencyKeyRead(IdempotencyKeyBase):
 
 class HealthResponse(BaseModel):
     status: str
+
+
+class ReconcileResponse(BaseModel):
+    matched: bool
+    total_debit: Decimal
+    total_credit: Decimal
+    detail: str
